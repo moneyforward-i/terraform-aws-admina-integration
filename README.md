@@ -56,7 +56,8 @@ output "itmc_role_arn" {
   value = module.itmc-integration.role_arn
 }
 output "itmc_role_external_id" {
-  value = module.itmc-integration.external_id
+  value     = module.itmc-integration.external_id
+  sensitive = true
 }
 ```
 To learn how to use Modules in Terraform, let's to see [here](https://developer.hashicorp.com/terraform/language/modules).
