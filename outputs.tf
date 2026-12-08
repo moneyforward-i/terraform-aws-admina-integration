@@ -1,9 +1,9 @@
 output "role_arn" {
-  value = aws_iam_role.this.arn
-  description = "The output is the Arn of the Role that was created. <br>This value will be able to enter into IntegrationPage on ITMC"
+  value       = aws_iam_role.this.arn
+  description = "The ARN of the created role. Enter it on the Admina integration page."
 }
 
 output "external_id" {
-  value = local.extrnal_id
-  description = "The output is the External ID of the Role that was created. <br>This value will be able to enter into IntegrationPage on ITMC"
+  value       = random_id.external_id.id
+  description = "The External ID of the created role. Enter it on the Admina integration page."
 }
