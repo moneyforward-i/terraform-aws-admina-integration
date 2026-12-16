@@ -21,3 +21,13 @@ variable "permission_scope" {
   }
 }
 
+variable "trusted_principal_arns" {
+  type        = list(string)
+  default     = []
+  description = "ARNs of the IAM roles or users in the integration account that may assume the role. Empty (the default) trusts the whole integration account (account root). The sts:ExternalId condition applies either way."
+
+  validation {
+    condition     = alltrue([for arn in var.trusted_principal_arns : can(regex("^arn:aws:iam::[0-9]{12}:(role|user)/", arn))])
+    error_message = "Each trusted_principal_arns entry must be an IAM role or user ARN."
+  }
+}

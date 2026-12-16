@@ -127,6 +127,7 @@ To learn how to use Modules in Terraform, let's to see [here](https://developer.
 | <a name="input_additional_tags"></a> [additional\_tags](#input\_additional\_tags) | A mapping of additional resource tags | `map(string)` | `{}` | no |
 | <a name="input_role_path"></a> [role\_path](#input\_role\_path) | Path to place the Role. | `string` | `"/integration/"` | no |
 | <a name="input_permission_scope"></a> [permission\_scope](#input\_permission\_scope) | Permission scope for the integration role. Use 'full' for read-write access (provisioning/deprovisioning enabled) or 'read' for read-only access. | `string` | `"full"` | no |
+| <a name="input_trusted_principal_arns"></a> [trusted\_principal\_arns](#input\_trusted\_principal\_arns) | ARNs of the IAM roles or users in the integration account that may assume the role. Empty (the default) trusts the whole integration account (account root). The sts:ExternalId condition applies either way. | `list(string)` | `[]` | no |
 <!-- ### Modules
 
 No modules. -->

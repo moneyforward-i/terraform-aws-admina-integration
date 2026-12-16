@@ -2,6 +2,10 @@ locals {
   extrnal_id     = random_id.extrnal_id.id
   integration_id = "162001151631"
   is_full_scope  = var.permission_scope == "full"
+
+  # Principals allowed to assume the role. With no trusted_principal_arns, the whole
+  # integration account is trusted (account root), which was the only behavior before.
+  trusted_principal_arns = length(var.trusted_principal_arns) > 0 ? var.trusted_principal_arns : ["arn:aws:iam::${local.integration_id}:root"]
 }
 
 resource "random_id" "extrnal_id" {
@@ -26,7 +30,7 @@ data "aws_iam_policy_document" "trusted_policy" {
     actions = ["sts:AssumeRole"]
     principals {
       type        = "AWS"
-      identifiers = ["arn:aws:iam::${local.integration_id}:root"]
+      identifiers = local.trusted_principal_arns
     }
     condition {
       test     = "StringEquals"
